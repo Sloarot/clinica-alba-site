@@ -54,6 +54,28 @@
   .ribbon strong{color:#fff}
   .ribbon a{color:#fff}
 
+  /* demo switcher (top + footer) */
+  .ribbon{display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap}
+  .demos{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;letter-spacing:.02em}
+  .demos .lbl{opacity:.75;font-size:.74rem}
+  .demos a,.demos .soon{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.28em .85em;font-size:.74rem;text-decoration:none;color:#fff;white-space:nowrap;transition:background .2s}
+  .demos a:hover{background:rgba(255,255,255,.14)}
+  .demos a[aria-current]{background:#fff;color:var(--teal-deep);border-color:#fff;font-weight:600}
+  .demos .soon{opacity:.55;cursor:default}
+  .demos .soon i{font-style:normal;font-size:.66rem}
+  .demo-cards{margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.14)}
+  .demo-cards h5{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.85;font-weight:600;margin-bottom:14px}
+  .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){.demo-grid{grid-template-columns:1fr}}
+  .demo-card{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;text-decoration:none;color:inherit;transition:background .2s,border-color .2s}
+  a.demo-card:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+  .demo-card .ic{font-size:1.5rem;line-height:1.1}
+  .demo-card b{display:block;color:#fff;font-weight:600}
+  .demo-card small{display:block;font-size:.8rem;opacity:.8;line-height:1.45;margin-top:2px}
+  .demo-card .tag{display:inline-block;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);border-radius:999px;padding:.2em .65em;margin-top:8px;color:#fff}
+  .demo-card.here{border-color:rgba(255,255,255,.5)}
+  .demo-card.soon{opacity:.6}
+
   /* nav */
   nav{position:sticky;top:0;z-index:40;background:rgba(247,248,246,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
@@ -194,7 +216,7 @@
 
   /* footer */
   footer{background:var(--teal-deep);color:#CFE5E0;padding:56px 0 34px;font-size:.88rem}
-  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
   @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
   footer b{color:#fff;display:block;margin-bottom:8px}
   footer a{color:#fff}
@@ -210,7 +232,7 @@
 </head>
 <body>
 
-<div class="ribbon"><strong>Sitio de demostración</strong> · Clínica ficticia creada por <a href="https://sistematiq.com.co" target="_blank" rel="noopener">Sistematiq</a> para mostrar un asistente que agenda citas.</div>
+<div class="ribbon"><span><strong>Sitio de demostración</strong> · Clínica ficticia creada por <a href="https://sistematiq.com.co" target="_blank" rel="noopener">Sistematiq</a> para mostrar un asistente que agenda citas.</span><div class="demos" role="navigation" aria-label="Otras demos"><span class="lbl">Ver demo:</span><a href="https://casabrisa.sistematiq.com.co">🏨 <span>Hotel</span></a><a href="https://clinicaalba.sistematiq.com.co" aria-current="page">🦷 <span>Clínica dental</span></a><!-- Inmobiliaria: cuando esté en línea, cambia este <span> por <a href="https://inmobiliaria.sistematiq.com.co"> --><span class="soon" title="Próximamente">🏠 <span>Inmobiliaria</span> <i>· pronto</i></span></div></div>
 
 <nav>
   <div class="wrap">
@@ -403,11 +425,8 @@
       Asistentes de IA que responden y agendan por WhatsApp y en tu sitio web.<br>
       <a href="https://sistematiq.com.co" target="_blank" rel="noopener">sistematiq.com.co</a>
     </div>
-    <div>
-      <b>Ver otra demo</b>
-      <a class="other-demo" href="https://casabrisa.sistematiq.com.co" target="_blank" rel="noopener">🏨 Hotel Casa Brisa, Cartagena →</a>
-    </div>
   </div>
+  <div style="width:min(1160px,90vw);margin:0 auto"><div class="demo-cards"><h5>Prueba las tres demos de Sistematiq</h5><div class="demo-grid"><a class="demo-card" href="https://casabrisa.sistematiq.com.co"><span class="ic">🏨</span><span><b>Hotel Casa Brisa</b><small>Responde a huéspedes: tarifas, servicios y solicitudes de reserva.</small><span class="tag">Probar →</span></span></a><a class="demo-card here" href="https://clinicaalba.sistematiq.com.co" aria-current="page"><span class="ic">🦷</span><span><b>Clínica Dental Alba</b><small>Agenda citas en un calendario real y evita choques de horario.</small><span class="tag">Estás aquí</span></span></a><!-- Inmobiliaria: cuando esté en línea, cambia este <div> por <a class="demo-card" href="https://inmobiliaria.sistematiq.com.co"> y la etiqueta por "Probar →" --><div class="demo-card soon"><span class="ic">🏠</span><span><b>Inmobiliaria</b><small>Filtra inmuebles según lo que busca el cliente y agenda visitas.</small><span class="tag">Próximamente</span></span></div></div></div></div>
   <p class="fine">Clínica, personas, precios y dirección son ficticios. Las respuestas del chat las escribe un asistente de IA y pueden contener errores. No compartas información médica en el chat.</p>
 </footer>
 
